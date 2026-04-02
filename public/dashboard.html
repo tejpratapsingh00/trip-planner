@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - WanderAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <nav class="sidebar glass-card">
+        <h2 class="logo">Wander<span class="highlight">AI</span></h2>
+        
+        <div class="planner-form">
+            <h3>Plan New Trip</h3>
+            <form id="trip-form">
+                <div class="input-group">
+                    <label for="current-location">Current Location</label>
+                    <input type="text" id="current-location" required placeholder="e.g. New York">
+                </div>
+                <div class="input-group">
+                    <label for="destination">Destination</label>
+                    <input type="text" id="destination" required placeholder="e.g. Paris">
+                </div>
+                <div class="input-group">
+                    <label for="budget">Total Budget (₹)</label>
+                    <input type="number" id="budget" required placeholder="e.g. 1500" min="100">
+                </div>
+                <div class="input-group">
+                    <label for="days">Duration (Days)</label>
+                    <input type="number" id="days" required placeholder="e.g. 5" min="1" max="30">
+                </div>
+                <div class="input-group">
+                    <label for="interests">Interests (comma separated)</label>
+                    <input type="text" id="interests" placeholder="Culture, Food, Adventure">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Generate Smart Itinerary</button>
+            </form>
+        </div>
+
+        <button id="logout-btn" class="btn btn-outline btn-full logout-btn">Logout</button>
+    </nav>
+
+    <main class="dashboard-content">
+        <header class="dash-header">
+            <h1>My AI Itinerary</h1>
+            <div class="budget-tracker card">
+                <span class="budget-label">Budget Used</span>
+                <div class="budget-bar">
+                    <div class="budget-fill" id="budget-fill" style="width: 0%"></div>
+                </div>
+                <span id="budget-text">₹0 / ₹0</span>
+            </div>
+        </header>
+
+        <section class="alerts-panel hidden" id="alerts-panel">
+            <h3>Live Alerts & Adaptations</h3>
+            <div id="alerts-container">
+                <!-- Alerts will be injected here -->
+            </div>
+        </section>
+
+        <section class="itinerary-board" id="itinerary-board">
+            <div class="empty-state">
+                <p>Fill out the planner form to generate your AI-powered trip map!</p>
+            </div>
+            <!-- Days will be injected here -->
+        </section>
+    </main>
+
+    <button class="chat-fab" id="simulate-alert-btn" title="Simulate Real-Time Alert">⚡ Simulate Alert</button>
+
+    <script src="js/utils.js"></script>
+    <script src="js/planner.js"></script>
+</body>
+</html>
